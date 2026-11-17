@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Design tokens — Quiet Luxury
+   Dark is the default. Light is a deliberate inversion, not a filter.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  --ink: #0b0b0c;
+  --ink-raised: #121214;
+  --ivory: #f5f1e8;
+  --ivory-muted: #c9c3b6;
+  --ivory-faint: #8c887f;
+  --champagne: #b8975a;
+  --champagne-soft: #d8be8c;
+
+  --surface: var(--ink);
+  --surface-raised: var(--ink-raised);
+  --text: var(--ivory);
+  --text-muted: var(--ivory-muted);
+  --text-faint: var(--ivory-faint);
+  --accent: var(--champagne);
+  --accent-hover: var(--champagne-soft);
+  --accent-faint: rgb(184 151 90 / 0.3);
+  --accent-contrast: #0b0b0c;
+  --line: rgb(245 241 232 / 0.14);
+  --line-strong: rgb(245 241 232 / 0.28);
+}
+
+html.light {
+  color-scheme: light;
+
+  --surface: #f5f1e8;
+  --surface-raised: #fbfaf6;
+  --text: #0b0b0c;
+  --text-muted: #4a4742;
+  --text-faint: #6e6a62;
+  /* champagne darkened to hold 5.8:1 on ivory */
+  --accent: #6f5a2e;
+  --accent-hover: #57441f;
+  --accent-faint: rgb(111 90 46 / 0.3);
+  --accent-contrast: #fbfaf6;
+  --line: rgb(11 11 12 / 0.14);
+  --line-strong: rgb(11 11 12 / 0.3);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-surface font-sans text-body text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-light;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--champagne);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* Respect the user's motion preference at the platform level. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-content px-6 md:px-12 lg:px-20;
+  }
+
+  .section {
+    padding-block: theme("spacing.section");
+  }
+
+  .label {
+    @apply text-label font-sans uppercase tracking-[0.18em] text-accent;
+  }
+
+  .hairline {
+    @apply border-t border-line;
+  }
+
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+
+  .link-quiet {
+    @apply text-muted underline decoration-line decoration-1 underline-offset-4 transition-colors duration-500 hover:text-accent hover:decoration-accent;
+  }
+}
+
+@layer utilities {
+  .text-shadow-none {
+    text-shadow: none;
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+
+  .numeral {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .measure-tight {
+    max-width: 46ch;
+  }
+
+  .breakout {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}
