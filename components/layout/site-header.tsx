@@ -1,19 +1,15 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { nav } from "@/lib/content/site";
+import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 
-const NAV = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
-  { href: "#approach", label: "Approach" },
-  { href: "#contact", label: "Contact" },
-] as const;
-
 export function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -23,6 +19,10 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -41,6 +41,8 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header
       className={cn(
@@ -49,24 +51,29 @@ export function SiteHeader() {
       )}
     >
       <div className="container-editorial flex h-[4.5rem] items-center justify-between gap-6">
-        <a
-          href="#home"
+        <Link
+          href="/"
+          aria-label="Abumilo — home"
           className="font-display text-[1.3rem] tracking-[0.22em] text-foreground"
           onClick={() => setOpen(false)}
         >
           ABUMILO
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-9">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
-                  className="text-label uppercase tracking-[0.18em] text-muted transition-colors duration-500 hover:text-accent"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn(
+                    "text-label uppercase tracking-[0.18em] transition-colors duration-500 hover:text-accent",
+                    isActive(item.href) ? "text-accent" : "text-muted",
+                  )}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -74,7 +81,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <ThemeToggle className="hidden sm:inline-flex" />
-          <Button href="#contact" size="sm" className="hidden md:inline-flex">
+          <Button href="/contact" size="sm" className="hidden md:inline-flex">
             Start a conversation
           </Button>
           <button
@@ -111,25 +118,29 @@ export function SiteHeader() {
           <div className="container-editorial flex min-h-full flex-col justify-between gap-12 py-10">
             <nav aria-label="Mobile">
               <ul className="flex flex-col">
-                {NAV.map((item, index) => (
+                {nav.map((item, index) => (
                   <li key={item.href} className="border-b border-line">
-                    <a
+                    <Link
                       href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
                       onClick={() => setOpen(false)}
-                      className="flex items-baseline justify-between gap-4 py-4 font-display text-[2.1rem] leading-none text-foreground transition-colors duration-300 hover:text-accent"
+                      className={cn(
+                        "flex items-baseline justify-between gap-4 py-4 font-display text-[2.1rem] leading-none transition-colors duration-300 hover:text-accent",
+                        isActive(item.href) ? "text-accent" : "text-foreground",
+                      )}
                     >
                       {item.label}
                       <span className="text-label uppercase tracking-[0.18em] text-faint">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </nav>
 
             <div className="flex flex-col gap-6">
-              <Button href="#contact" onClick={() => setOpen(false)} size="md">
+              <Button href="/contact" onClick={() => setOpen(false)} size="md">
                 Start a conversation
               </Button>
               <div className="flex items-center justify-between border-t border-line pt-5">

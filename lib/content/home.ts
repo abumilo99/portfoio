@@ -20,7 +20,7 @@ export const services: readonly Service[] = [
     copy:
       "A bespoke website, designed around your brand and engineered for the way your clients actually decide. No templates, no borrowed layouts, no stock personality.",
     deliverables: ["Bespoke design", "Front-end development", "Performance & basic SEO"],
-    href: "#contact",
+    href: "/services/design",
     cta: "Commission a website",
   },
   {
@@ -31,7 +31,7 @@ export const services: readonly Service[] = [
     copy:
       "Routine care: content updates, dependency upgrades, broken-link checks, verified backups and a report written in language you can act on.",
     deliverables: ["Monthly care plan", "Content & updates", "Monitoring & reports"],
-    href: "#contact",
+    href: "/services/maintenance",
     cta: "Discuss a care plan",
   },
   {
@@ -42,7 +42,7 @@ export const services: readonly Service[] = [
     copy:
       "Authorised reviews of your site within an agreed scope, with findings written for decision-makers rather than other engineers.",
     deliverables: ["Security review", "Vulnerability assessment", "Remediation guidance"],
-    href: "#contact",
+    href: "/services/security",
     cta: "Request a security review",
   },
 ] as const;
@@ -170,45 +170,7 @@ export const approach: readonly Step[] = [
   },
 ] as const;
 
-export type Work = {
-  slug: string;
-  title: string;
-  category: string;
-  image: string;
-  href: string | null;
-  note?: string;
-  priority?: boolean;
-};
-
-/**
- * Only real engagements are listed here. Contribution and outcomes are
- * intentionally omitted until the facts are supplied — see STAGE-1-PLAN §10 Q6.
- */
-export const work: readonly Work[] = [
-  {
-    slug: "adesola",
-    title: "Adesola Urgent Medical Care & Dental Specialist Clinic",
-    category: "Healthcare",
-    image: "/work/adesola.jpg",
-    href: "https://adesola-dental-medical.vercel.app/",
-    priority: true,
-  },
-  {
-    slug: "people-trust",
-    title: "People Trust Charity Donations",
-    category: "Non-profit",
-    image: "/work/people-trust.jpg",
-    href: "https://people-trust-charity-donations.vercel.app/",
-  },
-  {
-    slug: "olokun",
-    title: "Olokun Psychiatric Centre",
-    category: "Healthcare",
-    image: "/work/olokun.jpg",
-    href: null,
-    note: "Site no longer online",
-  },
-] as const;
+export { work, type Work } from "./work";
 
 export const introFacts = [
   { label: "Practice", value: "Design, build, maintenance, security review" },

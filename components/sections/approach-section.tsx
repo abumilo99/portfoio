@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 import { StepList } from "@/components/ui/step-list";
@@ -22,6 +23,13 @@ export function ApproachSection() {
             <li>Client information is never shared or resold.</li>
             <li>Work is delivered with documentation, not dependency.</li>
           </ul>
+
+          <Link
+            href="/approach"
+            className="mt-8 inline-flex items-center gap-2 text-label uppercase tracking-[0.16em] text-accent transition-colors duration-300 hover:text-foreground"
+          >
+            Read the full approach <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <Reveal>

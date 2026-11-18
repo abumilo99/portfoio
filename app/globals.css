@@ -34,6 +34,9 @@
   --on-invert: var(--ink);
   --on-invert-muted: rgb(11 11 12 / 0.72);
   --invert-line: rgb(11 11 12 / 0.16);
+  /* accent used *on* the inverted (ivory) panel — must be the deep tone */
+  --accent-invert: #6f5a2e;
+  --accent-invert-faint: rgb(111 90 46 / 0.35);
 }
 
 html.light {
@@ -57,6 +60,9 @@ html.light {
   --on-invert: var(--ivory);
   --on-invert-muted: rgb(245 241 232 / 0.72);
   --invert-line: rgb(245 241 232 / 0.16);
+  /* accent used *on* the inverted (ink) panel */
+  --accent-invert: var(--champagne);
+  --accent-invert-faint: rgb(184 151 90 / 0.35);
 }
 
 @layer base {
@@ -129,6 +135,28 @@ html.light {
 
   .link-quiet {
     @apply text-muted underline decoration-line decoration-1 underline-offset-4 transition-colors duration-500 hover:text-accent hover:decoration-accent;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The content must never depend on an animation firing. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 
   [id] {

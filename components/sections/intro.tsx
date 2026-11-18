@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 import { introFacts } from "@/lib/content/home";
@@ -36,6 +37,13 @@ export function Intro() {
               </div>
             ))}
           </dl>
+
+          <Link
+            href="/about"
+            className="mt-2 inline-flex items-center gap-2 text-label uppercase tracking-[0.16em] text-accent transition-colors duration-300 hover:text-foreground"
+          >
+            More about the practice <span aria-hidden="true">→</span>
+          </Link>
         </Reveal>
       </div>
     </section>

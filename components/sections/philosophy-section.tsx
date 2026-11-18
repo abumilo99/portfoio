@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
 
 export function PhilosophySection() {
@@ -30,11 +31,17 @@ export function PhilosophySection() {
           </div>
         </Reveal>
 
-        <div className="mt-14 border-t border-invert-line pt-6">
+        <div className="mt-8 border-t border-invert-line pt-6">
           <p className="max-w-prose text-[0.8125rem] leading-relaxed text-on-invert-muted">
             No website can be guaranteed completely secure. What can be guaranteed is a clear
             process, honest findings and a written scope — and the discipline to say so.
           </p>
+          <Link
+            href="/services/security"
+            className="mt-5 inline-flex items-center gap-2 text-label uppercase tracking-[0.16em] text-accent-invert transition-colors duration-300 hover:text-on-invert"
+          >
+            How a security review works <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>

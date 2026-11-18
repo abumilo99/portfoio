@@ -1,0 +1,147 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ClosingCta } from "@/components/sections/closing-cta";
+import { PageHero } from "@/components/sections/page-hero";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Reveal } from "@/components/ui/reveal";
+import { accountability, aboutFacts, notThis } from "@/lib/content/about";
+import { principles } from "@/lib/content/home";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Abumilo is the practice of Abubakar Taiye: bespoke website design and development, ongoing maintenance and authorised security review, from Nigeria.",
+  alternates: { canonical: "/about" },
+};
+
+export default function AboutPage() {
+  return (
+    <main id="main">
+      <PageHero
+        label="About"
+        title="One person, accountable for the whole surface."
+        standfirst="Abumilo is the practice of Abubakar Taiye — front-end development, with a parallel study of networking, cloud computing and ethical hacking."
+        meta={aboutFacts}
+      />
+
+      <section className="section border-b border-line">
+        <div className="container-editorial grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Eyebrow withRule>The practice</Eyebrow>
+            <h2 className="mt-6 max-w-[15ch] text-h2 text-foreground">
+              Design, engineering and security in one conversation.
+            </h2>
+          </div>
+
+          <Reveal className="flex flex-col gap-6">
+            <p className="text-body-lg font-light text-muted">
+              Most web work is sold in parts: a designer, then a developer, then someone for
+              maintenance, then a separate security review. Each handover loses context, and the
+              person who owns the outcome has to manage all of them.
+            </p>
+            <p className="text-copy text-muted">
+              This practice is deliberately one person. I design and build the site, keep it
+              working afterwards, and review it the way an attacker would. The combination is not
+              a marketing position: a site that looks considered but leaks a form field is not a
+              finished piece of work.
+            </p>
+            <p className="text-copy text-muted">
+              The work is built for people whose reputation arrives before they do — founders,
+              professional practices, family offices, healthcare and mission-led organisations.
+              Often that means restraint: fewer pages, clearer language, faster pages, and nothing
+              added because a competitor has one.
+            </p>
+            <p className="text-copy text-muted">
+              I am based in Nigeria and work with clients internationally. Engagements are either a
+              fixed scope or an ongoing care plan, and both begin with the same thing: a written
+              proposal you can disagree with before any money changes hands.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section border-b border-line">
+        <div className="container-editorial">
+          <Eyebrow withRule>Why one person</Eyebrow>
+          <h2 className="mt-6 max-w-[20ch] text-h2 text-foreground">
+            The advantages are practical, not sentimental.
+          </h2>
+
+          <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-3">
+            {accountability.map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.06}>
+                <div className="border-t border-line pt-5">
+                  <span className="numeral text-label uppercase tracking-[0.18em] text-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-h4 text-foreground">{item.title}</h3>
+                  <p className="mt-2 text-copy-sm text-muted">{item.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-invert text-on-invert">
+        <div className="container-editorial section">
+          <Eyebrow tone="invert">What this is not</Eyebrow>
+          <h2 className="mt-6 max-w-[24ch] text-h2 text-on-invert">
+            An honest list of limits.
+          </h2>
+          <ul className="mt-12 grid gap-x-12 gap-y-6 md:grid-cols-2">
+            {notThis.map((item) => (
+              <li
+                key={item}
+                className="border-t border-invert-line pt-5 text-copy-sm text-on-invert-muted"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-12 max-w-prose border-t border-invert-line pt-6 text-[0.8125rem] leading-relaxed text-on-invert-muted">
+            If something you need is outside these limits, say so. The answer may be a
+            recommendation to someone better suited to it.
+          </p>
+        </div>
+      </section>
+
+      <section className="section border-b border-line">
+        <div className="container-editorial">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <Eyebrow withRule>Principles</Eyebrow>
+              <h2 className="mt-6 max-w-[20ch] text-h2 text-foreground">
+                Six commitments that shape the work.
+              </h2>
+            </div>
+            <Link
+              href="/approach"
+              className="shrink-0 text-label uppercase tracking-[0.16em] text-accent transition-colors duration-300 hover:text-foreground"
+            >
+              How the work runs →
+            </Link>
+          </div>
+
+          <ul className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            {principles.map((principle) => (
+              <li key={principle.number} className="border-t border-line pt-5">
+                <span className="numeral text-label uppercase tracking-[0.18em] text-accent">
+                  {principle.number}
+                </span>
+                <h3 className="mt-3 text-h4 text-foreground">{principle.title}</h3>
+                <p className="mt-2 text-copy-sm text-muted">{principle.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <ClosingCta
+        label="Introduction"
+        title="If this sounds like the right kind of working relationship."
+        copy="Tell me who you are, what the business does and what is not working. I will reply personally."
+      />
+    </main>
+  );
+}
