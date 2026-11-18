@@ -1,25 +1,38 @@
-import { Button } from "@/components/ui/button";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { ApproachSection } from "@/components/sections/approach-section";
+import { ClientsSection } from "@/components/sections/clients-section";
+import { EnquirySection } from "@/components/sections/enquiry-section";
+import { Hero } from "@/components/sections/hero";
+import { Intro } from "@/components/sections/intro";
+import { PhilosophySection } from "@/components/sections/philosophy-section";
+import { PrinciplesSection } from "@/components/sections/principles-section";
+import { ServicesSection } from "@/components/sections/services-section";
+import { WorkSection } from "@/components/sections/work-section";
 
-/**
- * Temporary root while the rebuild is in progress.
- * Stage 3 replaces this with the real home page.
- */
-export default function Page() {
+export default function HomePage() {
   return (
-    <main id="main" className="container-editorial flex min-h-screen flex-col justify-center">
-      <p className="text-label uppercase tracking-[0.18em] text-accent">Stage 2</p>
-      <h1 className="mt-6 max-w-[20ch] text-display text-foreground">
-        The design system is in place.
-      </h1>
-      <p className="mt-6 max-w-prose text-body-lg font-light text-muted">
-        Tokens, type, grid and twelve components are built and running. The production home page
-        is assembled in Stage 3, once the visual direction is approved.
-      </p>
-      <div className="mt-10">
-        <Button href="/design" withArrow>
-          Open the design system
-        </Button>
-      </div>
-    </main>
+    <>
+      <SiteHeader />
+
+      {/* scroll-margin on #home keeps the fixed header from covering the hero */}
+      <main id="main">
+        <Hero />
+        <Intro />
+        <ServicesSection />
+        <PrinciplesSection />
+        <ClientsSection />
+        <WorkSection />
+        <ApproachSection />
+        <PhilosophySection />
+        {/*
+          Testimonials are intentionally absent: no genuine, consented quotes exist yet.
+          The QuoteBlock component renders nothing without consent, by design.
+        */}
+        <EnquirySection />
+      </main>
+
+      <SiteFooter />
+    </>
   );
 }

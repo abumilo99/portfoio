@@ -1,0 +1,33 @@
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Reveal } from "@/components/ui/reveal";
+import { StepList } from "@/components/ui/step-list";
+import { approach } from "@/lib/content/home";
+
+export function ApproachSection() {
+  return (
+    <section id="approach" className="section border-b border-line">
+      <div className="container-editorial grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow withRule>Working approach</Eyebrow>
+          <h2 className="mt-6 text-h2 text-foreground">
+            Six stages, each with something you can hold me to.
+          </h2>
+          <p className="mt-6 max-w-prose text-copy text-muted">
+            Scope is agreed in writing before work begins. Anything outside that scope is a
+            conversation, not a surprise invoice. Communication is direct, documented and in
+            plain language.
+          </p>
+          <ul className="mt-8 space-y-2 text-copy-sm text-faint">
+            <li>Confidentiality and NDA available on request.</li>
+            <li>Client information is never shared or resold.</li>
+            <li>Work is delivered with documentation, not dependency.</li>
+          </ul>
+        </div>
+
+        <Reveal>
+          <StepList steps={approach} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}

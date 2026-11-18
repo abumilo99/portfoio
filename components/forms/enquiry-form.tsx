@@ -173,7 +173,7 @@ export function EnquiryForm({ className }: { className?: string }) {
 
       <p aria-live="polite" className="min-h-[1.25rem] text-[0.8125rem] text-accent">
         {interacted
-          ? "Delivery is connected in Stage 5 — nothing was sent from this preview."
+          ? "This preview is not connected yet. Email or WhatsApp reaches me directly in the meantime."
           : ""}
       </p>
     </form>

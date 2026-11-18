@@ -15,6 +15,7 @@ export function SmoothScroll() {
       duration: 1.1,
       smoothWheel: true,
       touchMultiplier: 1.4,
+      anchors: true,
     });
 
     let frame = 0;

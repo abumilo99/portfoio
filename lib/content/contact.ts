@@ -55,3 +55,12 @@ export function mailtoUrl(subject: string, body?: string) {
   if (body) params.set("body", body);
   return `mailto:${contact.email}?${params.toString().replace(/\+/g, "%20")}`;
 }
+
+/** General enquiry — used where no single service is being sold. */
+export const generalEnquiry = {
+  whatsapp:
+    "Hello Abumilo, I'd like to discuss a project. I'm looking for a considered digital presence and would appreciate your thoughts on how we might work together.",
+  emailSubject: "Private enquiry — abumilo.name.ng",
+  emailBody:
+    "Hello Abumilo,\n\nI'd like to discuss a project.\n\nA little about it:\n\n\n\nRegards,",
+} as const;

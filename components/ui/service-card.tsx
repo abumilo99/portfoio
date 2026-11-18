@@ -8,6 +8,7 @@ type Props = {
   copy: string;
   deliverables: readonly string[];
   href: string;
+  ctaLabel?: string;
   className?: string;
 };
 
@@ -18,6 +19,7 @@ export function ServiceCard({
   copy,
   deliverables,
   href,
+  ctaLabel,
   className,
 }: Props) {
   return (
@@ -49,7 +51,7 @@ export function ServiceCard({
 
       <div className="mt-auto pt-8">
         <Button href={href} variant="text" size="sm" withArrow>
-          Explore {title.toLowerCase()}
+          {ctaLabel ?? `Explore ${title.toLowerCase()}`}
         </Button>
       </div>
     </article>

@@ -8,8 +8,10 @@ const config: Config = {
       colors: {
         surface: "var(--surface)",
         raised: "var(--surface-raised)",
-        invert: "var(--text)",
-        "on-invert": "var(--surface)",
+        invert: "var(--invert-bg)",
+        "on-invert": "var(--on-invert)",
+        "on-invert-muted": "var(--on-invert-muted)",
+        "invert-line": "var(--invert-line)",
         foreground: "var(--text)",
         muted: "var(--text-muted)",
         faint: "var(--text-faint)",
@@ -59,9 +61,14 @@ const config: Config = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
+        fadeUp: {
+          from: { opacity: "0", transform: "translateY(16px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         marquee: "marquee 28s linear infinite",
+        "fade-up": "fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },
