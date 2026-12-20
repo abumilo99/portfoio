@@ -25,31 +25,15 @@ export default function AboutPage() {
         standfirst="Abumilo is the practice of Abubakar Taiye, a web developer with a parallel study of networking, cloud computing and ethical hacking."
         meta={aboutFacts}
         aside={
-          <div
-            role="group"
-            aria-label="Portraits of Abubakar Taiye"
-            className="grid grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] items-start gap-3 sm:gap-5"
-          >
-            <div className="mt-10 sm:mt-14 lg:mt-12">
-              <Reveal variant="fade" delay={0.08}>
-                <ImageFrame
-                  src="/images/abubakar-at-work.jpg"
-                  alt="Abubakar Taiye seated at a desk with code on a monitor, making a peace sign."
-                  aspect="4/5"
-                  caption="01 · At work"
-                  priority
-                  sizes="(min-width: 1024px) 19vw, 38vw"
-                />
-              </Reveal>
-            </div>
-            <Reveal variant="fade" delay={0.2}>
+          <div className="flex justify-end">
+            <Reveal variant="fade" delay={0.16} className="w-[68%] max-w-[21rem] lg:w-full">
               <ImageFrame
                 src="/images/abubakar-portrait.jpg"
                 alt="Portrait of Abubakar Taiye in cream traditional attire and a tan cap."
                 aspect="4/5"
                 caption="02 · Abubakar Taiye"
                 priority
-                sizes="(min-width: 1024px) 24vw, 50vw"
+                sizes="(min-width: 640px) 336px, 68vw"
               />
             </Reveal>
           </div>
@@ -215,6 +199,17 @@ export default function AboutPage() {
         label="Introduction"
         title="If this sounds like the right kind of working relationship."
         copy="Tell me who you are, what the business does and what is not working. I will reply personally."
+        aside={
+          <Reveal variant="fade" delay={0.12}>
+            <ImageFrame
+              src="/images/abubakar-at-work.jpg"
+              alt="Abubakar Taiye seated at a desk with code on a monitor, making a peace sign."
+              aspect="4/5"
+              caption="01 · At work"
+              sizes="(min-width: 1024px) 336px, (min-width: 640px) 352px, 92vw"
+            />
+          </Reveal>
+        }
       />
     </main>
   );
