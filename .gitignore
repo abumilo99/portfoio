@@ -33,6 +33,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# admin temporary files
+data/*.tmp
+
 # legacy static site (kept in history until the rebuild ships)
 assets/
 index.html

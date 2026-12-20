@@ -6,6 +6,12 @@
 **Date:** 17 November 2026
 **Status:** Awaiting decisions in §10 before code is written.
 
+> **Update (Nov 2026):** The CMS decision changed after review. Sanity was
+> installed, evaluated and removed. Copy stays in code; projects are edited
+> through a small password-protected admin that writes to the repository. See
+> `docs/STAGE-4-ADMIN.md`. The rest of this document remains the Stage 1
+> record.
+
 ---
 
 ## 1. Audit of the existing site

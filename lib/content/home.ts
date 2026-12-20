@@ -170,7 +170,7 @@ export const approach: readonly Step[] = [
   },
 ] as const;
 
-export { work, type Work } from "./work";
+
 
 export const introFacts = [
   { label: "Practice", value: "Design, build, maintenance, security review" },

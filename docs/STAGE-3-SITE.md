@@ -139,7 +139,8 @@ Screenshots: `/tmp/opencode/pages/`, `/tmp/opencode/pages-light/`,
 
 ## Still open (needs client input)
 
-1. Sanity account/project for Stage 4 content.
+1. ~~Sanity account/project for Stage 4 content.~~ Replaced by the
+   project-only admin at `/admin` — see `docs/STAGE-4-ADMIN.md`.
 2. A working business mailbox — the domain currently has a null MX record
    (`0 abumilo.name.ng.`). The site currently uses a Gmail address.
 3. Pricing floors, so service copy can be honest about starting points.
@@ -147,5 +148,6 @@ Screenshots: `/tmp/opencode/pages/`, `/tmp/opencode/pages-light/`,
    case studies.
 5. Photography or approved art direction for non-work imagery.
 6. Legal entity name and registered address.
-7. Decision on the Node 20/22 upgrade (local runtime is 18.19.1, EOL).
+7. ~~Decision on the Node 20/22 upgrade (local runtime is 18.19.1, EOL).~~
+   Resolved: the machine now runs Node 24.23.0 and npm 11.21.3.
 8. Confirmation of the privacy retention period.

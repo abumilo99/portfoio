@@ -6,12 +6,12 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ImageFrame } from "@/components/ui/image-frame";
 import { Reveal } from "@/components/ui/reveal";
-import { getWork, work, workNote } from "@/lib/content/work";
+import { getProject, getProjects, workNote } from "@/lib/projects";
 
 type Params = { slug: string };
 
 export function generateStaticParams() {
-  return work.map((project) => ({ slug: project.slug }));
+  return getProjects().map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -20,7 +20,7 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getWork(slug);
+  const project = getProject(slug);
   if (!project) return {};
 
   return {
@@ -39,10 +39,10 @@ export async function generateMetadata({
 
 export default async function WorkDetailPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const project = getWork(slug);
+  const project = getProject(slug);
   if (!project) notFound();
 
-  const others = work.filter((item) => item.slug !== project.slug);
+  const others = getProjects().filter((item) => item.slug !== project.slug);
 
   return (
     <main id="main">

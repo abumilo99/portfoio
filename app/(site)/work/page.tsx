@@ -3,7 +3,7 @@ import { ClosingCta } from "@/components/sections/closing-cta";
 import { PageHero } from "@/components/sections/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { WorkCard } from "@/components/ui/work-card";
-import { work, workNote } from "@/lib/content/work";
+import { getProjects, workNote } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Selected work",
@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
+  const work = getProjects();
+
   return (
     <main id="main">
       <PageHero

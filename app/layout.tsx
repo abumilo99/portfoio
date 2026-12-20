@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -50,13 +49,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
       </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:bg-accent focus:px-4 focus:py-3 focus:text-label focus:uppercase focus:tracking-[0.18em] focus:text-[color:var(--accent-contrast)]"
-        >
-          Skip to content
-        </a>
-        <SmoothScroll />
         {children}
       </body>
     </html>

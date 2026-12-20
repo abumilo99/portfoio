@@ -1,7 +1,6 @@
 /**
  * Single source of truth for contact details and pre-filled enquiry copy.
- * Stage 5 will read these from env vars / Sanity site settings; the
- * fallbacks keep the site functional before the CMS is connected.
+ * These are edited in code; only project records have a browser editor.
  */
 
 export const contact = {

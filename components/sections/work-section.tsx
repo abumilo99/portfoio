@@ -2,9 +2,11 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { WorkCard } from "@/components/ui/work-card";
-import { work } from "@/lib/content/work";
+import { getProjects } from "@/lib/projects";
 
 export function WorkSection() {
+  const work = getProjects();
+
   return (
     <section id="work" className="section border-b border-line">
       <div className="container-editorial">
