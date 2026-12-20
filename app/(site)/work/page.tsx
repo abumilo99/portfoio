@@ -8,12 +8,13 @@ import { getProjects, workNote } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Selected work",
   description:
-    "Client websites designed and built by Abumilo: healthcare and non-profit engagements, shown with their real status.",
+    "Client websites designed and built by Abumilo: healthcare, non-profit and beauty engagements, shown with their real status.",
   alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
   const work = getProjects();
+  const sectors = Array.from(new Set(work.map((project) => project.category))).join(" · ");
 
   return (
     <main id="main">
@@ -23,7 +24,7 @@ export default function WorkPage() {
         standfirst="No concepts dressed as commissions, no invented outcomes. Each project below is a real engagement; where a site is no longer online, it says so."
         meta={[
           { label: "Projects", value: `${work.length} listed` },
-          { label: "Sectors", value: "Healthcare · Non-profit" },
+          { label: "Sectors", value: sectors },
           { label: "Engagement", value: "Bespoke design & build" },
         ]}
       />

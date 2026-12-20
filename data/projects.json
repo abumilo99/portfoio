@@ -21,6 +21,27 @@
     "updatedAt": "2026-11-19"
   },
   {
+    "slug": "sala-essence",
+    "title": "SÀLÀ ESSENCE — Hair Care, Perfume & Skincare",
+    "shortTitle": "SÀLÀ ESSENCE",
+    "category": "Beauty & Lifestyle",
+    "image": "/work/sala-essence.jpg",
+    "href": "https://sala-essence.vercel.app/",
+    "priority": false,
+    "order": 15,
+    "summary": "A beauty and lifestyle storefront for SÀLÀ ESSENCE, presenting its own hair care line alongside curated perfume and skincare, with orders confirmed on WhatsApp.",
+    "context": "SÀLÀ ESSENCE is a beauty and lifestyle brand with its own hair care line and a curated selection of perfumes and skincare from external brands. The site needed to separate own-brand products from resale stock, show prices, sizes and delivery details clearly, and direct every order to a WhatsApp conversation where availability and payment are confirmed.",
+    "scope": [
+      "Bespoke visual design",
+      "Responsive front-end build",
+      "Hair care, perfume and skincare collections",
+      "Product cards with prices and sizes",
+      "WhatsApp ordering flow",
+      "Buyer feedback, story and contact pages"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
     "slug": "people-trust",
     "title": "People Trust Charity Donations",
     "shortTitle": "People Trust",
