@@ -73,8 +73,10 @@ Accessibility and resilience:
 
 ### About page portraits
 
-The About page now opens with an editorial diptych between the page hero and
-"The practice" section (`app/(site)/about/page.tsx`).
+The About page opens with the two portraits inside the page hero
+(`app/(site)/about/page.tsx`), in an editorial diptych to the right of the
+headline. `PageHero` now accepts an optional `aside` prop that renders beside
+the label, heading and standfirst, with the meta facts under the text column.
 
 | Source | Destination | Notes |
 |---|---|---|
@@ -83,11 +85,12 @@ The About page now opens with an editorial diptych between the page hero and
 
 - Both images sit inside the existing `ImageFrame` component, so they inherit
   the reveal, subtle parallax, hover zoom and caption typography.
-- Desktop: the larger work photo occupies six of twelve columns on the left;
-  the portrait sits four columns across, starting in column nine and offset
-  down. Tablet keeps the same arrangement at a smaller scale.
-- Mobile: the work photo is full width; the portrait follows at 82% width,
-  right-aligned.
+- From 1024px up: the text column takes six of twelve columns; the portrait
+  (02) sits to the right of the headline as the larger image, and the at-work
+  photo (01) sits beside it on the left, slightly lower and narrower.
+- Below 1024px the text and meta facts come first, with the two photos in the
+  same two-up arrangement underneath. No separate portraits section remains
+  before "The practice".
 - Captions read "01 · At work" and "02 · Abubakar Taiye". The portrait
   backdrop includes event partner logos; captions and alt text do not claim
   any affiliation with them.
@@ -121,8 +124,10 @@ stripped them whenever they were merged with `text-foreground` or similar.
   mobile hero fit, mobile menu (panel height, clickable links, stagger, scroll
   lock, Escape, navigation, theme toggle) and no horizontal overflow on the
   mobile routes.
-- About portraits were checked separately in dark and light themes at 1440,
-  768 and 390 widths: both images load, reveal, and do not overflow.
+- About portraits were checked in dark and light themes at 1440, 1024, 768,
+  390, 360 and 320 widths: portrait 02 sits to the right of the headline at
+  desktop and laptop widths, the at-work photo beside it, both load and
+  reveal, captions do not overflow and the page has no horizontal overflow.
 - Important test-harness note: when driving headed Chrome under Xvfb, launch
   with `env -u WAYLAND_DISPLAY DISPLAY= xvfb-run -a ...` and pass
   `--ozone-platform=x11`, otherwise real host pointer/touch events can reach
