@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Parallax } from "@/components/ui/parallax";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -28,11 +29,11 @@ export function WorkCard({
   const media = (
     <Image
       src={image}
-      alt={`${title} — project preview`}
+      alt={`${title} · project preview`}
       fill
       priority={priority}
       sizes={wide ? "(min-width: 1024px) 90vw, 100vw" : "(min-width: 1024px) 45vw, 100vw"}
-      className="object-cover object-top transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.04]"
+      className="object-cover object-top transition-transform duration-[1400ms] ease-editorial group-hover:scale-[1.05]"
     />
   );
 
@@ -48,12 +49,22 @@ export function WorkCard({
           <Link
             href={detailHref}
             aria-label={`Read the ${title} case study`}
-            className="absolute inset-0"
+            className="absolute inset-0 block"
           >
-            {media}
+            <Parallax className="parallax-cover">{media}</Parallax>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-700 ease-editorial group-hover:opacity-100"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-4 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full border border-white/35 bg-black/25 text-[0.95rem] text-white opacity-0 backdrop-blur-sm transition-all duration-500 ease-editorial group-hover:translate-y-0 group-hover:opacity-100 md:right-5 md:top-5"
+            >
+              ↗
+            </span>
           </Link>
         ) : (
-          media
+          <Parallax className="parallax-cover">{media}</Parallax>
         )}
       </div>
 
@@ -71,7 +82,7 @@ export function WorkCard({
               title
             )}
           </h3>
-          <span className="shrink-0 text-label uppercase tracking-[0.18em] text-faint">
+          <span className="shrink-0 text-label uppercase tracking-[0.18em] text-faint transition-colors duration-500 group-hover:text-accent">
             {category}
           </span>
         </div>
@@ -85,9 +96,12 @@ export function WorkCard({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-label uppercase tracking-[0.16em] text-accent transition-colors duration-300 hover:text-foreground"
+              className="inline-flex items-center gap-1.5 text-label uppercase tracking-[0.16em] text-accent transition-colors duration-300 hover:text-foreground"
             >
-              View live site ↗
+              View live site{" "}
+              <span aria-hidden="true" className="link-arrow link-arrow--ne">
+                ↗
+              </span>
             </a>
           ) : (
             <span className="text-label uppercase tracking-[0.16em] text-faint">

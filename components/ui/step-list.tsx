@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
 export type Step = {
@@ -16,16 +17,20 @@ export function StepList({
 }) {
   return (
     <ol className={cn("border-y border-line", className)}>
-      {steps.map((step) => (
-        <li
+      {steps.map((step, index) => (
+        <Reveal
+          as="li"
           key={step.number}
-          className="grid gap-3 border-b border-line py-7 last:border-b-0 md:grid-cols-[6rem_1fr_auto] md:items-baseline md:gap-8"
+          delay={index * 0.06}
+          className="group grid gap-3 border-b border-line py-7 last:border-b-0 md:grid-cols-[6rem_1fr_auto] md:items-baseline md:gap-8"
         >
-          <span className="text-label uppercase tracking-[0.18em] text-accent">
+          <span className="text-label uppercase tracking-[0.18em] text-accent transition-transform duration-500 ease-editorial group-hover:translate-x-1">
             {step.number}
           </span>
           <div>
-            <h3 className="text-h4 text-foreground">{step.title}</h3>
+            <h3 className="text-h4 text-foreground transition-colors duration-500 group-hover:text-accent">
+              {step.title}
+            </h3>
             <p className="mt-2 max-w-prose text-copy-sm text-muted">{step.description}</p>
           </div>
           {step.duration ? (
@@ -33,7 +38,7 @@ export function StepList({
               {step.duration}
             </span>
           ) : null}
-        </li>
+        </Reveal>
       ))}
     </ol>
   );

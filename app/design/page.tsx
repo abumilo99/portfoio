@@ -47,7 +47,7 @@ const services = [
     headline: "Your digital presence is part of your reputation.",
     copy:
       "A bespoke website, designed around your brand and engineered for the way your clients actually decide. No templates, no borrowed layouts.",
-    deliverables: ["Bespoke design", "Front-end development", "Performance & basic SEO"],
+    deliverables: ["Bespoke design", "Web development", "Performance & basic SEO"],
     href: "/services/design",
   },
   {
@@ -75,7 +75,7 @@ const principles = [
     number: "01",
     title: "Design With Purpose",
     body:
-      "Every visual decision should serve the brand, communicate value and improve the visitor experience — not decorate it.",
+      "Every visual decision should serve the brand, communicate value and improve the visitor experience, not decorate it.",
   },
   {
     number: "02",
@@ -153,7 +153,7 @@ export default function DesignSystemPage() {
 
       {/* Specimen hero */}
       <section className="container-editorial pb-section pt-24 md:pt-32">
-        <Eyebrow withRule>Design system — production tokens</Eyebrow>
+        <Eyebrow withRule>Design system · production tokens</Eyebrow>
         <h1 className="mt-8 max-w-[18ch] text-display-xl text-foreground">
           A quieter kind of premium.
         </h1>
@@ -185,7 +185,7 @@ export default function DesignSystemPage() {
             </p>
             <p className="mt-10 max-w-prose text-body text-muted">
               Cormorant Garamond carries the editorial voice at display sizes; Inter carries
-              everything you actually have to read. The contrast between the two is the identity —
+              everything you actually have to read. The contrast between the two is the identity:
               there is no third typeface, and there never will be.
             </p>
           </div>
@@ -272,7 +272,7 @@ export default function DesignSystemPage() {
             <Button size="md">Medium</Button>
             <Button size="lg">Large</Button>
           </div>
-          <Divider label="Service CTAs — email and WhatsApp, pre-written" />
+          <Divider label="Service CTAs · email and WhatsApp, pre-written" />
           <div className="grid gap-8 lg:grid-cols-3">
             <div>
               <p className="mb-4 text-label uppercase tracking-[0.18em] text-faint">Design & build</p>
@@ -339,19 +339,19 @@ export default function DesignSystemPage() {
             src="/images/avatar.jpg"
             alt="Portrait of Abumilo"
             aspect="4/5"
-            caption="Portrait placeholder — replace with studio photography"
+            caption="Portrait placeholder: replace with studio photography"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
           <div className="flex flex-col gap-10">
             <QuoteBlock
               quote="He rebuilt the site, then stayed. Two years later he still checks it before a board meeting."
               name="Illustrative quote"
-              role="Not published — example of the component only"
+              role="Not published · example of the component only"
               consent
             />
             <p className="text-copy-sm text-faint">
               <span className="text-accent">Consent is enforced in code.</span> A testimonial
-              without written consent renders nothing — not a placeholder, not a greyed-out card.
+              without written consent renders nothing: not a placeholder, not a greyed-out card.
               The section stays hidden until real quotes exist.
             </p>
           </div>

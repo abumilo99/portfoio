@@ -8,12 +8,13 @@ import { PhilosophySection } from "@/components/sections/philosophy-section";
 import { PrinciplesSection } from "@/components/sections/principles-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { WorkSection } from "@/components/sections/work-section";
+import { Marquee } from "@/components/ui/marquee";
 import { site } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Abumilo — Bespoke websites, maintenance and security",
+    title: "Abumilo | Bespoke websites, maintenance and security",
     description: site.positioning,
     url: "/",
     type: "website",
@@ -24,6 +25,7 @@ export default function HomePage() {
   return (
     <main id="main">
       <Hero />
+      <Marquee />
       <Intro />
       <ServicesSection />
       <PrinciplesSection />

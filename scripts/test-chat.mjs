@@ -16,6 +16,9 @@ const env = readFileSync(".env.local", "utf8");
 const password = env.match(/^ADMIN_PASSWORD=(.*)$/m)?.[1];
 if (!password) throw new Error("No ADMIN_PASSWORD in .env.local");
 
+// The 3D hero creates a WebGL context, and Chrome then never reports
+// "networkidle" on the home page. Wait for the DOM instead and let the
+// selectors below decide when the page is ready.
 const base = process.env.CHAT_TEST_BASE ?? "http://localhost:3000";
 const shotDir = "/tmp/opencode/show";
 mkdirSync(shotDir, { recursive: true });
@@ -46,7 +49,7 @@ const messages = () =>
 
 try {
   /* ---------------------------------------------------------------- widget */
-  const home = await page.goto(`${base}/`, { waitUntil: "networkidle2", timeout: 240000 });
+  const home = await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 240000 });
   console.log("home:", home.status());
   await page.waitForSelector('button[aria-label="Open AI assistant"]');
   await page.screenshot({ path: shot("chat-closed") });
@@ -119,7 +122,7 @@ try {
   const beforeReload = thread.length;
 
   // The thread survives navigation and a reload (sessionStorage).
-  await page.goto(`${base}/work`, { waitUntil: "networkidle2", timeout: 240000 });
+  await page.goto(`${base}/work`, { waitUntil: "domcontentloaded", timeout: 240000 });
   await page.waitForSelector('button[aria-label="Open AI assistant"]');
   // Give React a moment to hydrate after the full navigation.
   await sleep(1200);
@@ -142,7 +145,7 @@ try {
 
   // Mobile layout.
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
-  await page.reload({ waitUntil: "networkidle2", timeout: 240000 });
+  await page.reload({ waitUntil: "domcontentloaded", timeout: 240000 });
   await page.waitForSelector('button[aria-label="Open AI assistant"]');
   await sleep(1200);
   await page.click('button[aria-label="Open AI assistant"]');
@@ -165,7 +168,9 @@ try {
 
   /* ----------------------------------------------------------------- admin */
   await page.setViewport({ width: 1440, height: 1000 });
-  await page.goto(`${base}/admin`, { waitUntil: "networkidle2", timeout: 240000 });
+  await page.goto(`${base}/admin`, { waitUntil: "domcontentloaded", timeout: 240000 });
+  await page.waitForSelector('input[name="password"]');
+  await sleep(600);
   await page.type('input[name="password"]', password);
   await page.click('button[type="submit"]');
   await page.waitForFunction(() => !document.querySelector('input[name="password"]'), {

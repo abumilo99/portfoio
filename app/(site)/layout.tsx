@@ -1,6 +1,7 @@
 import { ChatWidget } from "@/components/chat/chat-widget";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Skip to content
       </a>
       <SmoothScroll />
+      <ScrollProgress />
       <SiteHeader />
       {children}
       <SiteFooter />

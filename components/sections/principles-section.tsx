@@ -1,5 +1,6 @@
-import { PrincipleRow } from "@/components/ui/principle-row";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { PrincipleRow } from "@/components/ui/principle-row";
 import { principles } from "@/lib/content/home";
 
 export function PrinciplesSection() {
@@ -9,18 +10,16 @@ export function PrinciplesSection() {
         <SectionHeading
           label="Principles"
           title="Beyond the website. Beyond the code."
-          standfirst="Six commitments that shape how the work is done — and how it is handed over."
+          standfirst="Six commitments that shape how the work is done and how it is handed over."
         />
 
         <div className="mt-10">
-          {principles.map((principle) => (
-            <PrincipleRow
-              key={principle.number}
-              number={principle.number}
-              title={principle.title}
-            >
-              {principle.body}
-            </PrincipleRow>
+          {principles.map((principle, index) => (
+            <Reveal key={principle.number} delay={index * 0.05}>
+              <PrincipleRow number={principle.number} title={principle.title}>
+                {principle.body}
+              </PrincipleRow>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -73,7 +73,7 @@ async function putGithubFile(
     let detail = "";
     try {
       const body = (await response.json()) as { message?: string };
-      detail = body.message ? ` — ${body.message}` : "";
+      detail = body.message ? `: ${body.message}` : "";
     } catch {
       // The status is enough; the token is never included in errors.
     }

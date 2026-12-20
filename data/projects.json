@@ -12,7 +12,7 @@
     "context": "Adesola Urgent Medical Care & Dental Specialist Clinic provides dental treatments and urgent medical care. The site has to answer a nervous patient's questions before they call: what is treated, who is treating them, when the clinic is open, and how to book.",
     "scope": [
       "Bespoke visual design",
-      "Responsive front-end build",
+      "Responsive web build",
       "Service and treatment pages",
       "Patient reviews and clinic gallery",
       "FAQ and contact routes",
@@ -22,7 +22,7 @@
   },
   {
     "slug": "sala-essence",
-    "title": "SÀLÀ ESSENCE — Hair Care, Perfume & Skincare",
+    "title": "SÀLÀ ESSENCE · Hair Care, Perfume & Skincare",
     "shortTitle": "SÀLÀ ESSENCE",
     "category": "Beauty & Lifestyle",
     "image": "/work/sala-essence.jpg",
@@ -33,7 +33,7 @@
     "context": "SÀLÀ ESSENCE is a beauty and lifestyle brand with its own hair care line and a curated selection of perfumes and skincare from external brands. The site needed to separate own-brand products from resale stock, show prices, sizes and delivery details clearly, and direct every order to a WhatsApp conversation where availability and payment are confirmed.",
     "scope": [
       "Bespoke visual design",
-      "Responsive front-end build",
+      "Responsive web build",
       "Hair care, perfume and skincare collections",
       "Product cards with prices and sizes",
       "WhatsApp ordering flow",
@@ -54,7 +54,7 @@
     "context": "People Trust Charity Donations raises funds for people in need. The site's job is to make the cause legible quickly, show where money is going, and make giving or volunteering feel straightforward.",
     "scope": [
       "Bespoke visual design",
-      "Responsive front-end build",
+      "Responsive web build",
       "Campaign and cause presentation",
       "Donation form interface",
       "Volunteer and contact routes",
@@ -76,7 +76,7 @@
     "context": "Olokun Psychiatric Centre provides mental-health care. The site was built to present its services and give prospective patients and families a calm, credible first point of contact.",
     "scope": [
       "Bespoke visual design",
-      "Responsive front-end build",
+      "Responsive web build",
       "Service presentation",
       "Contact information"
     ],

@@ -19,7 +19,7 @@ export const services: readonly Service[] = [
     headline: "Your digital presence is part of your reputation.",
     copy:
       "A bespoke website, designed around your brand and engineered for the way your clients actually decide. No templates, no borrowed layouts, no stock personality.",
-    deliverables: ["Bespoke design", "Front-end development", "Performance & basic SEO"],
+    deliverables: ["Bespoke design", "Web development", "Performance & basic SEO"],
     href: "/services/design",
     cta: "Commission a website",
   },
@@ -54,7 +54,7 @@ export const principles: readonly Principle[] = [
     number: "01",
     title: "Design With Purpose",
     body:
-      "Every visual decision should serve the brand, communicate value and improve the visitor's experience — not decorate it.",
+      "Every visual decision should serve the brand, communicate value and improve the visitor's experience, not decorate it.",
   },
   {
     number: "02",
@@ -72,7 +72,7 @@ export const principles: readonly Principle[] = [
     number: "04",
     title: "Direct Technical Communication",
     body:
-      "You should understand what is being done, why it matters and what you are paying for — in plain language, before the invoice.",
+      "You should understand what is being done, why it matters and what you are paying for, in plain language, before the invoice.",
   },
   {
     number: "05",
@@ -154,7 +154,7 @@ export const approach: readonly Step[] = [
     number: "04",
     title: "Execution",
     description:
-      "Design, development, testing and implementation — with progress you can see, not just promises.",
+      "Design, development, testing and implementation, with progress you can see, not just promises.",
   },
   {
     number: "05",

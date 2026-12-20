@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Parallax } from "@/components/ui/parallax";
 import { cn } from "@/lib/utils";
 
 const ratios = {
@@ -30,14 +31,16 @@ export function ImageFrame({
   return (
     <figure className={cn("group", className)}>
       <div className={cn("relative overflow-hidden bg-raised", ratios[aspect])}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.04]"
-        />
+        <Parallax className="parallax-cover" strength={14}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className="object-cover transition-transform duration-[1400ms] ease-editorial group-hover:scale-[1.04]"
+          />
+        </Parallax>
       </div>
       {caption ? (
         <figcaption className="mt-3 text-label uppercase tracking-[0.18em] text-faint">

@@ -20,11 +20,11 @@ const sans = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.abumilo.name.ng"),
   title: {
-    default: "Abumilo — Bespoke websites, maintenance and security",
-    template: "%s — Abumilo",
+    default: "Abumilo | Bespoke websites, maintenance and security",
+    template: "%s | Abumilo",
   },
   description:
-    "Private digital experiences for people and businesses that value excellence, reliability and security. Bespoke website design, ongoing maintenance and security-conscious development.",
+    "Private digital experiences for people and businesses that value excellence, reliability and security. Bespoke website design, ongoing maintenance and security-conscious web development.",
   robots: { index: true, follow: true },
 };
 
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.reveal{opacity:1!important;transform:none!important}.mask-inner,.rise-inner,.hero-line-inner{transform:none!important;animation:none!important}`}</style>
         </noscript>
       </head>
       <body>

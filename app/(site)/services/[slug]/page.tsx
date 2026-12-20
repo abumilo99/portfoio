@@ -5,6 +5,7 @@ import { ClosingCta } from "@/components/sections/closing-cta";
 import { PageHero } from "@/components/sections/page-hero";
 import { CTAPair } from "@/components/ui/cta-pair";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { MaskReveal } from "@/components/ui/mask-reveal";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StepList } from "@/components/ui/step-list";
@@ -30,7 +31,7 @@ export async function generateMetadata({
     description: service.standfirst,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.title} — Abumilo`,
+      title: `${service.title} | Abumilo`,
       description: service.standfirst,
       url: `/services/${service.slug}`,
       type: "website",
@@ -48,7 +49,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   return (
     <main id="main">
       <PageHero
-        label={`Service ${service.index} — ${service.title}`}
+        label={`Service ${service.index} · ${service.title}`}
         title={service.headline}
         standfirst={service.standfirst}
         meta={[
@@ -61,20 +62,31 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <section className="section border-b border-line">
         <div className="container-editorial grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Eyebrow withRule>The problem</Eyebrow>
-            <h2 className="mt-6 max-w-[16ch] text-h2 text-foreground">
+            <Reveal variant="fade">
+              <Eyebrow withRule>The problem</Eyebrow>
+            </Reveal>
+            <MaskReveal as="h2" className="mt-6 max-w-[16ch] text-h2 text-foreground">
               What usually brings people here.
-            </h2>
+            </MaskReveal>
           </div>
 
           <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {service.problems.map((problem, index) => (
-              <li key={problem} className="border-t border-line pt-5">
-                <span className="numeral text-label uppercase tracking-[0.18em] text-faint">
+              <Reveal
+                as="li"
+                key={problem}
+                delay={(index % 2) * 0.07 + Math.floor(index / 2) * 0.05}
+                className="group relative border-t border-line pt-5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-px left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-700 ease-editorial group-hover:scale-x-100"
+                />
+                <span className="numeral text-label uppercase tracking-[0.18em] text-faint transition-colors duration-500 group-hover:text-accent">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <p className="mt-3 text-copy text-foreground">{problem}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -107,47 +119,61 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <section className="section border-b border-line">
         <div className="container-editorial grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Eyebrow withRule>How it works</Eyebrow>
-            <h2 className="mt-6 max-w-[16ch] text-h2 text-foreground">
+            <Reveal variant="fade">
+              <Eyebrow withRule>How it works</Eyebrow>
+            </Reveal>
+            <MaskReveal as="h2" className="mt-6 max-w-[16ch] text-h2 text-foreground">
               No mystery between the first call and the final file.
-            </h2>
-            <p className="mt-6 max-w-prose text-copy text-muted">
-              Each stage ends with something you can review, rather than a promise that the next
-              one is nearly finished.
-            </p>
+            </MaskReveal>
+            <Reveal delay={0.1}>
+              <p className="mt-6 max-w-prose text-copy text-muted">
+                Each stage ends with something you can review, rather than a promise that the
+                next one is nearly finished.
+              </p>
+            </Reveal>
           </div>
 
-          <Reveal>
-            <StepList steps={service.steps} />
-          </Reveal>
+          <StepList steps={service.steps} />
         </div>
       </section>
 
       <section className="section border-b border-line">
         <div className="container-editorial grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
-            <Eyebrow withRule>Boundaries</Eyebrow>
-            <h2 className="mt-6 max-w-[16ch] text-h2 text-foreground">
+            <Reveal variant="fade">
+              <Eyebrow withRule>Boundaries</Eyebrow>
+            </Reveal>
+            <MaskReveal as="h2" className="mt-6 max-w-[16ch] text-h2 text-foreground">
               What this is not.
-            </h2>
-            <p className="mt-6 max-w-prose text-copy text-muted">
-              Clear exclusions are part of an honest scope. They protect both sides from
-              assumptions.
-            </p>
+            </MaskReveal>
+            <Reveal delay={0.08}>
+              <p className="mt-6 max-w-prose text-copy text-muted">
+                Clear exclusions are part of an honest scope. They protect both sides from
+                assumptions.
+              </p>
+            </Reveal>
           </div>
 
           <div>
             <ul className="border-t border-line">
-              {service.boundaries.map((boundary) => (
-                <li
+              {service.boundaries.map((boundary, index) => (
+                <Reveal
+                  as="li"
                   key={boundary}
-                  className="border-b border-line py-5 text-copy-sm text-muted"
+                  delay={index * 0.06}
+                  className="group border-b border-line py-5 text-copy-sm text-muted transition-colors duration-500 hover:text-foreground"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="mr-3 inline-block h-px w-4 translate-y-[-0.25em] bg-accent-faint transition-all duration-500 ease-editorial group-hover:w-7 group-hover:bg-accent"
+                  />
                   {boundary}
-                </li>
+                </Reveal>
               ))}
             </ul>
-            <CTAPair service={service.key} className="mt-10" />
+            <Reveal delay={0.12}>
+              <CTAPair service={service.key} className="mt-10" />
+            </Reveal>
           </div>
         </div>
       </section>
@@ -163,9 +189,12 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 <Link
                   key={item.slug}
                   href={`/services/${item.slug}`}
-                  className="font-display text-h4 text-foreground transition-colors duration-300 hover:text-accent"
+                  className="group inline-flex items-center gap-2 font-display text-h4 text-foreground transition-colors duration-300 hover:text-accent"
                 >
-                  {item.navLabel} <span aria-hidden="true">→</span>
+                  {item.navLabel}{" "}
+                  <span aria-hidden="true" className="link-arrow">
+                    →
+                  </span>
                 </Link>
               ))}
             </div>

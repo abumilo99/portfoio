@@ -9,14 +9,14 @@ export function SiteFooter() {
         <div>
           <Link
             href="/"
-            aria-label="Abumilo — home"
+            aria-label="Abumilo home"
             className="inline-block font-display text-[1.3rem] tracking-[0.22em] text-foreground"
           >
             ABUMILO
           </Link>
           <p className="mt-5 max-w-xs text-copy-sm text-muted">{site.positioning}</p>
           <p className="mt-5 text-label uppercase tracking-[0.18em] text-faint">
-            {contact.location} · International
+            Web developer · {contact.location} · International
           </p>
         </div>
 

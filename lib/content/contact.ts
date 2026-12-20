@@ -59,7 +59,7 @@ export function mailtoUrl(subject: string, body?: string) {
 export const generalEnquiry = {
   whatsapp:
     "Hello Abumilo, I'd like to discuss a project. I'm looking for a considered digital presence and would appreciate your thoughts on how we might work together.",
-  emailSubject: "Private enquiry — abumilo.name.ng",
+  emailSubject: "Private enquiry via abumilo.name.ng",
   emailBody:
     "Hello Abumilo,\n\nI'd like to discuss a project.\n\nA little about it:\n\n\n\nRegards,",
 } as const;

@@ -32,7 +32,7 @@ export const notThis = [
 export const approachNotes = [
   {
     title: "The proposal",
-    body: "A written scope that states the deliverables, the timeline, the price, the assumptions and — just as importantly — what is excluded. Work starts only once you have agreed it.",
+    body: "A written scope that states the deliverables, the timeline, the price, the assumptions and, just as importantly, what is excluded. Work starts only once you have agreed it.",
   },
   {
     title: "Communication",
@@ -75,7 +75,7 @@ export const approachDeliverables: readonly (Step & { output: string })[] = [
     number: "04",
     title: "Execution",
     description:
-      "Design, development, testing and implementation — with progress you can see, not just promises.",
+      "Design, development, testing and implementation, with progress you can see, not just promises.",
     output: "Reviewable stages, not one reveal",
   },
   {

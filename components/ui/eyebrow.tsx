@@ -17,7 +17,7 @@ export function Eyebrow({
         <span
           aria-hidden="true"
           className={cn(
-            "h-px w-8",
+            "eyebrow-rule h-px w-8",
             tone === "invert" ? "bg-[color:var(--accent-invert-faint)]" : "bg-accent-faint",
           )}
         />

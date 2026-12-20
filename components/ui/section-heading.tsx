@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "./eyebrow";
+import { MaskReveal } from "./mask-reveal";
+import { Reveal } from "./reveal";
 
 type Props = {
   label?: string;
@@ -26,17 +28,24 @@ export function SectionHeading({
         className,
       )}
     >
-      {label ? <Eyebrow withRule={align === "left"}>{label}</Eyebrow> : null}
-      <Tag className="mt-6 max-w-[22ch] text-h2 text-foreground">{title}</Tag>
+      {label ? (
+        <Reveal variant="fade">
+          <Eyebrow withRule={align === "left"}>{label}</Eyebrow>
+        </Reveal>
+      ) : null}
+
+      <MaskReveal as={Tag} className="mt-6 max-w-[22ch] text-h2 text-foreground">
+        {title}
+      </MaskReveal>
+
       {standfirst ? (
-        <p
-          className={cn(
-            "mt-6 text-body-lg font-light text-muted",
-            align === "center" ? "measure mx-auto" : "measure",
-          )}
+        <Reveal
+          delay={0.12}
+          variant="fade"
+          className={align === "center" ? "measure mx-auto" : "measure"}
         >
-          {standfirst}
-        </p>
+          <p className="mt-6 text-body-lg font-light text-muted">{standfirst}</p>
+        </Reveal>
       ) : null}
     </header>
   );

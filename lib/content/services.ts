@@ -29,7 +29,7 @@ export const serviceDetails: readonly ServiceDetail[] = [
     navLabel: "Design & build",
     headline: "A website that looks like you, and works like it should.",
     standfirst:
-      "Bespoke design and front-end development for people whose reputation is part of the product. No template, no borrowed layout, no stock personality.",
+      "Bespoke design and web development for people whose reputation is part of the product. No template, no borrowed layout, no stock personality.",
     problems: [
       "Your site looks like the template it came from, and so does the competition's.",
       "It is slow on a phone, where most of your enquiries actually begin.",
@@ -47,10 +47,10 @@ export const serviceDetails: readonly ServiceDetail[] = [
       },
       {
         title: "Bespoke visual design",
-        body: "Typography, grid, colour and imagery built around your brand — reviewed at desktop and phone widths, not just dropped in from a mockup.",
+        body: "Typography, grid, colour and imagery built around your brand, reviewed at desktop and phone widths, not just dropped in from a mockup.",
       },
       {
-        title: "Front-end build",
+        title: "Web development",
         body: "Semantic, accessible markup with modern tooling. Responsive by default, tested on real viewport sizes rather than assumed.",
       },
       {
@@ -109,7 +109,7 @@ export const serviceDetails: readonly ServiceDetail[] = [
     includes: [
       {
         title: "Content & updates",
-        body: "An agreed monthly allowance for changes to copy, images, hours or services — requested by email, not through a ticket system you have to learn.",
+        body: "An agreed monthly allowance for changes to copy, images, hours or services, requested by email, not through a ticket system you have to learn.",
       },
       {
         title: "Dependency & security patches",
@@ -151,7 +151,7 @@ export const serviceDetails: readonly ServiceDetail[] = [
       {
         number: "04",
         title: "Quarterly review",
-        description: "A short conversation about what to improve next — or a recommendation to leave it alone.",
+        description: "A short conversation about what to improve next, or a recommendation to leave it alone.",
       },
     ],
     boundaries: [
@@ -169,7 +169,7 @@ export const serviceDetails: readonly ServiceDetail[] = [
     navLabel: "Security review",
     headline: "A beautiful website is not necessarily a secure website.",
     standfirst:
-      "Authorised, scoped reviews for site owners who want to know where they actually stand — and what to do about it first.",
+      "Authorised, scoped reviews for site owners who want to know where they actually stand, and what to do about it first.",
     problems: [
       "You do not know what is exposed, and the person who built the site has moved on.",
       "A plugin or dependency has a known vulnerability nobody is tracking.",
@@ -187,7 +187,7 @@ export const serviceDetails: readonly ServiceDetail[] = [
       },
       {
         title: "Findings ranked by consequence",
-        body: "What is exposed, who could use it, and what it would cost you — not a severity score with no context.",
+        body: "What is exposed, who could use it, and what it would cost you, not a severity score with no context.",
       },
       {
         title: "Remediation guidance",

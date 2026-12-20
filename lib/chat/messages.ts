@@ -5,11 +5,11 @@
  */
 export const chatReplies = {
   unavailable:
-    "The assistant isn't available right now. Please contact Abumilo directly on WhatsApp or by email — he'll reply personally.",
+    "The assistant isn't available right now. Please contact Abumilo directly on WhatsApp or by email. He'll reply personally.",
   modelDown:
-    "Sorry — I can't answer that reliably right now. Please continue with Abumilo on WhatsApp or by email and he'll reply personally.",
+    "Sorry, I can't answer that reliably right now. Please continue with Abumilo on WhatsApp or by email and he'll reply personally.",
   quota:
-    "The assistant has reached its limit for today. Please contact Abumilo directly on WhatsApp or by email — he'll be glad to help.",
+    "The assistant has reached its limit for today. Please contact Abumilo directly on WhatsApp or by email. He'll be glad to help.",
   tooLong:
     "This chat has reached its length limit. Please continue the conversation with Abumilo on WhatsApp or by email.",
   rate:

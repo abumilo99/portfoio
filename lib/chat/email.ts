@@ -62,7 +62,7 @@ export function buildAlertEmail(conversation: Conversation) {
 
   for (const message of conversation.messages) {
     const speaker = message.role === "user" ? "Visitor" : "AI assistant";
-    lines.push(`[${speaker} — ${formatTime(message.at)}]`);
+    lines.push(`[${speaker} · ${formatTime(message.at)}]`);
     lines.push(message.content);
     lines.push("");
   }
@@ -71,7 +71,7 @@ export function buildAlertEmail(conversation: Conversation) {
   lines.push(`${site.url}/admin/conversations/${conversation.id}`);
 
   return {
-    subject: `Website chat — ${conversation.reasons.includes("contact") ? "contact details shared" : conversation.reasons.includes("human") ? "visitor asked for you" : "visitor needs a reply"}`,
+    subject: `Website chat: ${conversation.reasons.includes("contact") ? "contact details shared" : conversation.reasons.includes("human") ? "visitor asked for you" : "visitor needs a reply"}`,
     text: lines.join("\n"),
   };
 }

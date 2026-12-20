@@ -47,7 +47,7 @@ const sections: readonly LegalSection[] = [
     id: "why",
     title: "Why it is used",
     paragraphs: [
-      "Information is used to reply to your enquiry, to decide whether there is a fit, and — if you engage me — to deliver and administer the work. Chat messages are used to answer your question, to alert Abumilo when you ask for a person or share contact details, and to keep a short record of what the assistant told you.",
+      "Information is used to reply to your enquiry, to decide whether there is a fit, and, if you engage me, to deliver and administer the work. Chat messages are used to answer your question, to alert Abumilo when you ask for a person or share contact details, and to keep a short record of what the assistant told you.",
       "It is not sold, rented or used to build a marketing profile about you. Enquiry details are not added to a mailing list without your explicit request.",
     ],
   },
@@ -66,10 +66,10 @@ const sections: readonly LegalSection[] = [
       "A small number of service providers process data on my behalf, under their own terms and safeguards:",
     ],
     bullets: [
-      "Vercel — website hosting and delivery.",
-      "Google (Gemini API) — generates the AI assistant's replies. On the free tier, Google may use content to improve its products.",
-      "Upstash — stores chat transcripts so they can be read in the admin area and deleted when no longer needed. Data is held outside Nigeria.",
-      "Resend — transactional email delivery for enquiry notifications and chat alerts, once configured.",
+      "Vercel: website hosting and delivery.",
+      "Google (Gemini API): generates the AI assistant's replies. On the free tier, Google may use content to improve its products.",
+      "Upstash: stores chat transcripts so they can be read in the admin area and deleted when no longer needed. Data is held outside Nigeria.",
+      "Resend: transactional email delivery for enquiry notifications and chat alerts, once configured.",
       "Email and messaging providers used to reply to you directly.",
     ],
   },

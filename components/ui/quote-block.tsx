@@ -26,7 +26,7 @@ export function QuoteBlock({
       </blockquote>
       <figcaption className="mt-6 text-label uppercase tracking-[0.18em] text-faint">
         {name}
-        {role ? <span className="text-muted"> — {role}</span> : null}
+        {role ? <span className="text-muted"> · {role}</span> : null}
       </figcaption>
     </figure>
   );

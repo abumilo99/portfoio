@@ -18,9 +18,12 @@ export function WorkSection() {
           />
           <Link
             href="/work"
-            className="shrink-0 text-label uppercase tracking-[0.16em] text-accent transition-colors duration-300 hover:text-foreground"
+            className="inline-flex shrink-0 items-center gap-2 text-label uppercase tracking-[0.16em] text-accent transition-colors duration-300 hover:text-foreground"
           >
-            All work →
+            All work{" "}
+            <span aria-hidden="true" className="link-arrow">
+              →
+            </span>
           </Link>
         </div>
 

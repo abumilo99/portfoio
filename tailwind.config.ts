@@ -6,8 +6,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        surface: "var(--surface)",
-        raised: "var(--surface-raised)",
+        surface: "rgb(var(--surface-rgb) / <alpha-value>)",
+        raised: "rgb(var(--raised-rgb) / <alpha-value>)",
         invert: "var(--invert-bg)",
         "on-invert": "var(--on-invert)",
         "on-invert-muted": "var(--on-invert-muted)",

@@ -15,10 +15,11 @@ type Props = {
 };
 
 const base =
-  "group inline-flex items-center justify-center gap-3 whitespace-nowrap font-sans uppercase transition-colors duration-500 ease-editorial focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-40";
+  "group relative inline-flex items-center justify-center gap-3 whitespace-nowrap font-sans uppercase transition-colors duration-500 ease-editorial focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-40";
 
 const variants = {
-  solid: "bg-accent text-[color:var(--accent-contrast)] hover:bg-accent-hover",
+  solid:
+    "overflow-hidden bg-accent text-[color:var(--accent-contrast)] hover:bg-accent-hover before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/2 before:-translate-x-[140%] before:skew-x-[-18deg] before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-[900ms] before:ease-editorial group-hover:before:translate-x-[280%]",
   outline:
     "border border-line-strong text-foreground hover:border-accent hover:text-accent",
   text: "px-0 text-accent hover:text-foreground",
@@ -40,7 +41,7 @@ function Arrow() {
   return (
     <span
       aria-hidden="true"
-      className="inline-block transition-transform duration-500 ease-editorial group-hover:translate-x-1"
+      className="relative z-10 inline-block transition-transform duration-500 ease-editorial group-hover:translate-x-1"
     >
       &rarr;
     </span>
@@ -68,7 +69,7 @@ export function Button({
 
   const content = (
     <>
-      <span>{children}</span>
+      <span className="relative z-10">{children}</span>
       {withArrow ? <Arrow /> : null}
     </>
   );

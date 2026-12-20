@@ -13,7 +13,11 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   function toggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.classList.toggle("light", next === "light");
+    const root = document.documentElement;
+    // Let colours cross-fade for half a second instead of snapping.
+    root.classList.add("theme-switching");
+    window.setTimeout(() => root.classList.remove("theme-switching"), 520);
+    root.classList.toggle("light", next === "light");
     try {
       localStorage.setItem("theme", next);
     } catch {

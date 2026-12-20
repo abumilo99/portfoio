@@ -16,9 +16,13 @@
   --ivory-faint: #8c887f;
   --champagne: #b8975a;
   --champagne-soft: #d8be8c;
+  --champagne-rgb: 184 151 90;
+  --hero-glow-color: 184 151 90;
 
   --surface: var(--ink);
+  --surface-rgb: 11 11 12;
   --surface-raised: var(--ink-raised);
+  --raised-rgb: 18 18 20;
   --text: var(--ivory);
   --text-muted: var(--ivory-muted);
   --text-faint: var(--ivory-faint);
@@ -43,13 +47,17 @@ html.light {
   color-scheme: light;
 
   --surface: #f5f1e8;
+  --surface-rgb: 245 241 232;
   --surface-raised: #fbfaf6;
+  --raised-rgb: 251 250 246;
   --text: #0b0b0c;
   --text-muted: #4a4742;
   --text-faint: #6e6a62;
   /* champagne darkened to hold 5.8:1 on ivory */
   --accent: #6f5a2e;
   --accent-hover: #57441f;
+  --champagne-rgb: 111 90 46;
+  --hero-glow-color: 111 90 46;
   --accent-faint: rgb(111 90 46 / 0.3);
   --accent-contrast: #fbfaf6;
   --line: rgb(11 11 12 / 0.14);
@@ -137,17 +145,264 @@ html.light {
     @apply text-muted underline decoration-line decoration-1 underline-offset-4 transition-colors duration-500 hover:text-accent hover:decoration-accent;
   }
 
+  /* Scroll reveal. One movement family, four entrances. */
   .reveal {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(22px);
     transition:
-      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal[data-variant="fade"] {
+    transform: none;
+  }
+
+  .reveal[data-variant="left"] {
+    transform: translateX(-22px);
+  }
+
+  .reveal[data-variant="right"] {
+    transform: translateX(22px);
+  }
+
+  .reveal[data-variant="scale"] {
+    transform: scale(0.97);
   }
 
   .reveal[data-shown="true"] {
     opacity: 1;
     transform: none;
+  }
+
+  /* Masked heading reveal — type rises from behind its own baseline. */
+  .mask-clip {
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .mask-inner {
+    transform: translateY(114%);
+    transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  .mask-clip[data-shown="true"] .mask-inner {
+    transform: translateY(0);
+  }
+
+  /* On-load masked rise for page heroes. */
+  .rise-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .rise-inner {
+    display: block;
+    animation: riseIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Hero headline lines. */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+    padding-right: 0.08em;
+    margin-right: -0.08em;
+  }
+
+  .hero-line-inner {
+    display: block;
+    animation: riseIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Three.js stage, static fallback and halo. */
+  .hero-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      40% 48% at 78% 36%,
+      rgb(var(--hero-glow-color) / 0.2),
+      transparent 72%
+    );
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+  }
+
+  .hero-fallback {
+    position: absolute;
+    left: 78%;
+    top: 36%;
+    width: clamp(15rem, 36vh, 23rem);
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    transition: opacity 0.9s ease;
+    pointer-events: none;
+  }
+
+  .hero-fallback[data-hidden="true"] {
+    opacity: 0;
+  }
+
+  .hero-fallback-ring {
+    position: absolute;
+    border: 1px solid rgb(var(--champagne-rgb) / 0.55);
+    border-radius: 9999px;
+  }
+
+  .hero-fallback-ring--a {
+    inset: 14%;
+    transform: rotate(-24deg) scaleY(0.42);
+  }
+
+  .hero-fallback-ring--b {
+    inset: 2%;
+    transform: rotate(34deg) scaleY(0.5);
+  }
+
+  .hero-fallback-ring--c {
+    inset: 26%;
+    transform: rotate(78deg) scaleY(0.36);
+    border-color: rgb(var(--champagne-rgb) / 0.35);
+  }
+
+  .hero-fallback-core {
+    position: absolute;
+    inset: 36%;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 34% 30%,
+      var(--ivory) 0%,
+      var(--champagne) 42%,
+      #5d4820 100%
+    );
+    box-shadow: 0 0 60px rgb(var(--hero-glow-color) / 0.35);
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-canvas[data-ready="true"] {
+    opacity: 1;
+  }
+
+  /* Scroll cue. */
+  .scroll-cue {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 2.75rem;
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .scroll-cue::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 45%;
+    background: var(--accent);
+    animation: scrollCue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  /* Parallax media — scaled slightly so travel never exposes an edge. */
+  .parallax {
+    transform: translate3d(0, var(--parallax-y, 0px), 0);
+  }
+
+  .parallax-cover {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.1);
+    will-change: transform;
+  }
+
+  /* Endless editorial ticker. */
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marqueeX 46s linear infinite;
+    will-change: transform;
+  }
+
+  /* Eyebrow rules draw themselves in when the parent reveal fires. */
+  .reveal .eyebrow-rule {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  }
+
+  .reveal[data-shown="true"] .eyebrow-rule {
+    transform: scaleX(1);
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  /* Mobile menu items. */
+  .menu-item {
+    animation: menuItem 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .menu-panel {
+    animation: menuPanel 0.35s ease both;
+  }
+
+  /* Scroll progress hairline. */
+  .scroll-progress {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 60;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+    pointer-events: none;
+  }
+
+  /* Arrow nudge on links. */
+  .link-arrow {
+    display: inline-block;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  a:hover .link-arrow,
+  button:hover .link-arrow {
+    transform: translateX(4px);
+  }
+
+  a:hover .link-arrow--ne {
+    transform: translate(3px, -3px);
   }
 
   /* The content must never depend on an animation firing. */
@@ -156,6 +411,38 @@ html.light {
       opacity: 1;
       transform: none;
       transition: none;
+    }
+
+    .mask-inner,
+    .rise-inner,
+    .hero-line-inner {
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .menu-item {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .menu-panel {
+      animation: none;
+    }
+
+    .marquee__track {
+      animation: none;
+      transform: none;
+    }
+
+    .scroll-cue::after {
+      animation: none;
+      transform: translateY(60%);
+    }
+
+    .scroll-progress {
+      display: none;
     }
   }
 
@@ -184,5 +471,81 @@ html.light {
   .breakout {
     width: 100vw;
     margin-left: calc(50% - 50vw);
+  }
+}
+
+/* Theme switch cross-fade (applied briefly by the toggle). */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease !important;
+}
+
+@keyframes riseIn {
+  from {
+    transform: translateY(114%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollCue {
+  0% {
+    transform: translateY(-110%);
+  }
+  55%,
+  100% {
+    transform: translateY(240%);
+  }
+}
+
+@keyframes marqueeX {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes menuItem {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menuPanel {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-glow {
+    background: radial-gradient(
+      52% 58% at 50% 46%,
+      rgb(var(--hero-glow-color) / 0.22),
+      transparent 72%
+    );
+  }
+
+  .hero-fallback {
+    left: 50%;
+    top: 50%;
+    width: min(54vw, 16rem);
   }
 }

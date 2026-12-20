@@ -197,7 +197,7 @@ export function ProjectForm({ project }: { project?: Project }) {
               rows={7}
               defaultValue={project?.scope.join("\n") ?? ""}
               className={inputClass}
-              placeholder={"Bespoke visual design\nResponsive front-end build"}
+              placeholder={"Bespoke visual design\nResponsive web build"}
             />
             <FieldError message={state.errors?.scope} />
             <span className={helpClass}>One item per line. Up to twelve items.</span>

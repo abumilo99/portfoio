@@ -22,7 +22,7 @@ export default async function NewProjectPage() {
         <h1 className="mt-4 font-display text-h2 text-foreground">Add a case study.</h1>
         <p className="mt-3 max-w-prose text-copy-sm text-muted">
           Only publish work that was actually commissioned. If something is a concept, do not list
-          it here — this section is reserved for real engagements.
+          it here. This section is reserved for real engagements.
         </p>
       </header>
 
