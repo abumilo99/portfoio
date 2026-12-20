@@ -28,16 +28,26 @@ const sections: readonly LegalSection[] = [
     ],
     bullets: [
       "Enquiry form: your name, email address, optional company, optional budget range and the message you write.",
+      "AI assistant chat: the messages you send, the page you started from, timestamps and any contact details you choose to type. A transcript is kept so Abumilo can read the conversation, follow up when needed and give the assistant a short memory during the chat.",
       "Direct contact: the content of an email or WhatsApp message you send, including any attachments.",
-      "Technical data: standard server logs held by the hosting provider (such as IP address and request time) for security and reliability.",
+      "Technical data: standard server logs held by the hosting provider (such as IP address and request time) for security and reliability. Chat requests also use a shortened, hashed form of your IP address for rate limiting.",
       "Local storage: your light or dark theme preference, stored in your browser. It is not sent to the server.",
+    ],
+  },
+  {
+    id: "chat",
+    title: "AI assistant",
+    paragraphs: [
+      "The chat window on this site is an automated assistant, not Abumilo. It answers from the site's published content and project records, and tells you when it is handing the conversation to Abumilo. Replies can be wrong or incomplete, so check anything important before relying on it.",
+      "To write replies, the messages in your chat are sent to Google's Gemini API. On the free tier used by this site, Google states that content may be used to improve its products. When the assistant cannot help, or you ask for a person, it points you to WhatsApp or email.",
+      "Please do not type passwords, card or bank details, identity documents, medical information or anything else sensitive into the chat. Share only what you would put in an ordinary enquiry email.",
     ],
   },
   {
     id: "why",
     title: "Why it is used",
     paragraphs: [
-      "Information is used to reply to your enquiry, to decide whether there is a fit, and — if you engage me — to deliver and administer the work.",
+      "Information is used to reply to your enquiry, to decide whether there is a fit, and — if you engage me — to deliver and administer the work. Chat messages are used to answer your question, to alert Abumilo when you ask for a person or share contact details, and to keep a short record of what the assistant told you.",
       "It is not sold, rented or used to build a marketing profile about you. Enquiry details are not added to a mailing list without your explicit request.",
     ],
   },
@@ -57,7 +67,9 @@ const sections: readonly LegalSection[] = [
     ],
     bullets: [
       "Vercel — website hosting and delivery.",
-      "Resend — transactional email delivery for enquiry notifications, once the form is connected.",
+      "Google (Gemini API) — generates the AI assistant's replies. On the free tier, Google may use content to improve its products.",
+      "Upstash — stores chat transcripts so they can be read in the admin area and deleted when no longer needed. Data is held outside Nigeria.",
+      "Resend — transactional email delivery for enquiry notifications and chat alerts, once configured.",
       "Email and messaging providers used to reply to you directly.",
     ],
   },
@@ -65,8 +77,9 @@ const sections: readonly LegalSection[] = [
     id: "retention",
     title: "How long it is kept",
     paragraphs: [
+      "Chat transcripts are deleted after 30 days unless a conversation is needed to respond to an enquiry or a legal obligation requires it to be kept longer. You can ask for a transcript to be deleted sooner.",
       "Enquiries that do not lead to an engagement are deleted within twelve months unless you ask me to keep them, or unless a legal obligation requires otherwise. Records relating to a completed engagement are kept for as long as required for tax, accounting and contractual purposes.",
-      "Server logs held by the hosting provider are retained according to that provider's own policy.",
+      "Server logs held by the hosting provider are retained according to that provider's own policy. Free-tier AI, storage and email providers may keep their own logs under their terms.",
     ],
   },
   {
@@ -86,7 +99,7 @@ const sections: readonly LegalSection[] = [
     id: "security",
     title: "Security",
     paragraphs: [
-      "The site is served over HTTPS, access to enquiry data is restricted, and the codebase is kept patched. No website or email system can be guaranteed completely secure, so please do not send sensitive documents through the enquiry form before we have agreed a secure route.",
+      "The site is served over HTTPS, access to enquiry data and chat transcripts is restricted to the password-protected admin, and the codebase is kept patched. Chat messages are processed by Google's Gemini API and stored with Upstash, so the same caution applies to them as to email. No website or email system can be guaranteed completely secure, and the AI assistant is automated and can be wrong. Please do not send sensitive documents or passwords through the enquiry form or chat before we have agreed a secure route.",
     ],
   },
   {
@@ -112,10 +125,10 @@ export default function PrivacyPage() {
       <PageHero
         label="Privacy"
         title="What happens to the information you send."
-        standfirst="A short, plain-language notice covering the enquiry form, direct contact and the small amount of data this site needs to work."
+        standfirst="A short, plain-language notice covering the enquiry form, the AI assistant, direct contact and the small amount of data this site needs to work."
         meta={[
           { label: "Applies to", value: "abumilo.name.ng" },
-          { label: "Updated", value: "18 November 2026" },
+          { label: "Updated", value: "20 December 2026" },
           { label: "Contact", value: contact.email },
         ]}
       />

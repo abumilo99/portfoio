@@ -36,6 +36,9 @@ yarn-error.log*
 # admin temporary files
 data/*.tmp
 
+# chat transcripts (contain visitor messages)
+data/chats/
+
 # legacy static site (kept in history until the rebuild ships)
 assets/
 index.html

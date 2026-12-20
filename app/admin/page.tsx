@@ -166,6 +166,9 @@ export default async function AdminPage({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
+          <Link href="/admin/conversations" className={secondaryButtonClass}>
+            Conversations
+          </Link>
           <a href="/work" className={secondaryButtonClass}>
             View work
           </a>
